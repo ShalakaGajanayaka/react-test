@@ -5,6 +5,8 @@ import { useState } from 'react';
 
 function App() {
 
+  const [isLoggedIn, setIsLoggedIn] = useState(false);
+
   const fruits = [
     { id: 1, name: 'Apple' },
     { id: 2, name: 'Mango' },
@@ -46,6 +48,19 @@ function App() {
             </li>
           ))}
         </ul>
+      </header>
+
+      // Conditional Rendering
+      <header className='App-header'>
+        {/* ක්‍රමය 1: Ternery Operator (? :) */}
+        <h1>{isLoggedIn ? 'Welcome Back, User!' : 'Please Log In!'}</h1>
+        <button onClick={() => setIsLoggedIn(!isLoggedIn)}>
+          {isLoggedIn ? 'Logout' : 'Login'}
+        </button>
+
+        {/* ක්‍රමය 2: Logical && Operator */}
+        {/* isLoggedIn true නම් විතරක් මේ message එක පෙන්නනවා. */}
+        {isLoggedIn && <p>You have 5 new messages.</p>}
       </header>
     </div>
   );
