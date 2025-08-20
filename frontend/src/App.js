@@ -1,7 +1,7 @@
 import logo from './logo.svg';
 import './App.css';
 import Greeting from './Greeting';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 
 function App() {
 
@@ -19,6 +19,11 @@ function App() {
   function increaseCount() {
     setCount(count + 1);
   }
+
+  useEffect(()=>{
+    console.log('Component rendered or count changed!');
+    document.title = `You clicked ${count} times`;
+  }, [count]);
 
   return (
     <div className="App">
@@ -61,6 +66,13 @@ function App() {
         {/* ක්‍රමය 2: Logical && Operator */}
         {/* isLoggedIn true නම් විතරක් මේ message එක පෙන්නනවා. */}
         {isLoggedIn && <p>You have 5 new messages.</p>}
+      </header>
+
+      // useEffect
+      <header className='App-header'>
+        <h1>useEffect Hook</h1>
+        <p>You clicked {count} times</p>
+        <button onClick={() => { setCount(count + 1) }}>Click Me</button>
       </header>
     </div>
   );
