@@ -20,13 +20,45 @@ function App() {
     setCount(count + 1);
   }
 
-  useEffect(()=>{
+  useEffect(() => {
     console.log('Component rendered or count changed!');
     document.title = `You clicked ${count} times`;
   }, [count]);
 
+  // Handling Forms & Controlled Components - Start
+  const [todos, setTodos] = useState(['Learn React', 'Build an App']);
+  const [inputValue, setInputValue] = useState(''); // 1. input එකටම කියලා state එකක් හදනවා
+
+  function handleInputChange(event) {
+    // 2. user type කරන හැම අකුරක් ගානෙම state එක update කරනවා
+    setInputValue(event.target.value);
+  }
+
+  function handleAddTodo() {
+    if (inputValue.trim() !== '') { // 3. හිස් තැණ් විතරක් add කරන එක නවත්තනවා
+      setTodos([...todos, inputValue]);
+      setInputValue(''); // 4. add කරාට පස්සෙ input box එක හිස් කරනවා
+    }
+  }
+  // Handling Forms & Controlled Components - End
+
   return (
     <div className="App">
+
+      // Handling Forms & Controlled Components
+      <header className='App-header'>
+        <h1>My Todo List</h1>
+
+        <input type='text' value={inputValue} onChange={handleInputChange} />
+        <button onClick={handleAddTodo}>Add Todo</button>
+
+        <ul>
+          {todos.map((todo, index) => (
+            <li key={index}>{todo}</li>
+          ))}
+        </ul>
+      </header>
+
       // props
       <header className="App-header">
         <h1>Hello, මගේ පළවෙනි React App එක!</h1>
@@ -74,6 +106,8 @@ function App() {
         <p>You clicked {count} times</p>
         <button onClick={() => { setCount(count + 1) }}>Click Me</button>
       </header>
+
+
     </div>
   );
 }
